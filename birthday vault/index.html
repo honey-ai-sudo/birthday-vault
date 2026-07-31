@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>The Birthday Vault</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     OPENING VAULT SCREEN
+========================= -->
+
+
+<section class="intro">
+
+
+<div class="vault-container">
+
+
+<h3 class="classified">
+🔐 CLASSIFIED MISSION
+</h3>
+
+
+<h1>
+THE BIRTHDAY VAULT
+</h1>
+
+
+<h2>
+MISSION: UNLOCK AGE 56
+</h2>
+
+
+<p class="subtitle">
+For Dady • August 1, 1970
+</p>
+
+
+
+<div class="vault-card">
+
+<p>
+CLEARANCE REQUIRED
+</p>
+
+<p>
+ACCESS CODE NEEDED...
+</p>
+
+
+</div>
+
+
+
+<button onclick="startMission()">
+
+START MISSION
+
+</button>
+
+
+</div>
+
+
+
+<div class="scan-line"></div>
+
+
+</section>
+
+
+
+
+
+<!-- =========================
+     IDENTITY SCAN
+========================= -->
+
+
+<section class="room" id="identity">
+
+
+<h1>
+🔍 Identity Scan
+</h1>
+
+
+<p id="identityMessage">
+
+Scanning...
+
+</p>
+
+
+</section>
+
+
+
+
+
+<!-- =========================
+     ROOM 1
+     BIRTHDAY CODE
+========================= -->
+
+
+<section class="room" id="room1">
+
+
+<h1>
+🗝️ Room 1 — Birthday Code
+</h1>
+
+
+<p>
+Every vault begins with an important date.
+</p>
+
+
+<p class="hint">
+
+Hint:
+<br>
+"The day your story begins."
+
+</p>
+
+
+
+<input 
+type="text"
+id="birthdayCode"
+placeholder="Enter code"
+maxlength="2">
+
+
+
+<button onclick="checkCode()">
+
+UNLOCK
+
+</button>
+
+
+
+<p id="codeMessage">
+
+</p>
+
+
+
+</section>
+
+
+
+
+
+
+<!-- =========================
+     ROOM 2 PLACEHOLDER
+========================= -->
+
+
+<!-- =========================
+     ROOM 2
+     FIND THE CAKE
+========================= -->
+
+
+<section class="room" id="room2">
+
+
+<h1>
+🍰 Room 2 — Find the Cake
+</h1>
+
+
+<p>
+A mysterious desk appears inside the vault...
+</p>
+
+
+<p class="hint">
+Find the hidden birthday cake to reveal the next key.
+</p>
+
+
+
+<div class="desk">
+
+
+<div class="object" onclick="wrongObject()">
+📦
+</div>
+
+
+<div class="object" onclick="wrongObject()">
+📚
+</div>
+
+
+<div class="object cake" onclick="findCake()">
+🎂
+</div>
+
+
+<div class="object" onclick="wrongObject()">
+🕰️
+</div>
+
+
+<div class="object" onclick="wrongObject()">
+🔑
+</div>
+
+
+</div>
+
+
+
+<p id="cakeMessage"></p>
+
+
+</section>
+
+
+
+
+
+
+<!-- =========================
+     ROOM 3 PLACEHOLDER
+========================= -->
+
+
+<!-- =========================
+     ROOM 3
+     MEMORY PUZZLE
+========================= -->
+
+
+<<!-- =========================
+     ROOM 3
+     FAMILY MEMORY
+========================= -->
+
+<section class="room" id="room3">
+
+    <h1>🧩 Room 3 — Family Memory</h1>
+
+    <p>
+        A precious family memory has been locked away.
+    </p>
+
+    <p class="hint">
+        Restore the memory to recover another year.
+    </p>
+
+    <button onclick="showMemory()">
+        🧩 Restore Memory
+    </button>
+
+    <img
+        id="familyPhoto"
+        src="images/memory.jpg"
+        alt="Family Memory">
+
+    <p id="puzzleMessage"></p>
+
+</section>
+
+
+
+
+
+<!-- =========================
+     ROOM 4
+     BALLOON POP
+========================= -->
+
+<section class="room" id="room4">
+
+<h1>🎈 Room 4 — Balloon Pop</h1>
+
+<p>
+Pop every balloon to reveal the secret word.
+</p>
+
+<p class="hint">
+Recover the birthday word to unlock another year.
+</p>
+
+<div id="balloons">
+
+<div class="balloon" onclick="popBalloon(this,'C')">🎈</div>
+
+<div class="balloon" onclick="popBalloon(this,'A')">🎈</div>
+
+<div class="balloon" onclick="popBalloon(this,'K')">🎈</div>
+
+<div class="balloon" onclick="popBalloon(this,'E')">🎈</div>
+
+</div>
+
+<h2 id="balloonWord"></h2>
+
+<p id="balloonMessage"></p>
+
+</section>
+
+
+
+
+
+
+<!-- =========================
+     ROOM 5 PLACEHOLDER
+========================= -->
+
+
+<!-- =========================
+     ROOM 5 - HIDDEN KEYS
+========================= -->
+
+<section class="room" id="room5">
+
+    <h1>🔍 Room 5 — Hidden Keys</h1>
+
+    <p>
+        Five golden keys have been hidden throughout your journey.
+    </p>
+
+    <p class="hint">
+        Search each photo carefully and click every hidden key.
+    </p>
+
+    <div class="key-board">
+
+        <div class="photo-box">
+            <img src="images/waterfront.jpg" alt="Waterfront">
+            <div class="hidden-key key1" onclick="findKey(this)">🔑</div>
+        </div>
+
+        <div class="photo-box">
+            <img src="images/night.jpg" alt="Night Waterfront">
+            <div class="hidden-key key2" onclick="findKey(this)">🔑</div>
+        </div>
+
+        <div class="photo-box">
+            <img src="images/selfie.jpg" alt="Selfie">
+            <div class="hidden-key key3" onclick="findKey(this)">🔑</div>
+        </div>
+
+        <div class="photo-box">
+            <img src="images/travel.jpg" alt="Travel">
+            <div class="hidden-key key4" onclick="findKey(this)">🔑</div>
+        </div>
+
+        <div class="photo-box">
+            <img src="images/portrait.jpg" alt="Portrait">
+            <div class="hidden-key key5" onclick="findKey(this)">🔑</div>
+        </div>
+
+    </div>
+
+    <p id="keyMessage"></p>
+
+</section>
+
+
+<!-- =========================
+     ROOM 6 - LUCKY WHEEL
+========================= -->
+
+<section class="room" id="wheel">
+
+    <h1>🎰 Room 6 — Lucky Birthday Wheel</h1>
+
+    <p>
+        Every birthday deserves a little extra luck.
+    </p>
+
+    <p class="hint">
+        Press the button to receive your birthday blessing.
+    </p>
+
+    <div class="wheel-box">
+
+        <div id="wheelResult">
+            🎁 Ready to Spin
+        </div>
+
+        <button onclick="spinWheel()">
+            🎰 SPIN THE WHEEL
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FINAL VAULT PLACEHOLDER
+========================= -->
+
+
+<!-- =========================
+     FINAL VAULT
+========================= -->
+
+<section class="room" id="finalVault">
+
+    <div id="confetti-container"></div>
+
+    <h1>
+        🔓 Final Vault
+    </h1>
+
+    <p id="vaultStatus">
+        The final secret is waiting...
+    </p>
+
+
+    <button onclick="openVault()">
+        OPEN THE VAULT
+    </button>
+
+    <div id="vaultGlow"></div>
+
+
+    <div id="celebration">
+
+        <h2>
+            🎉 MISSION COMPLETE 🎉
+        </h2>
+
+
+        <h3>
+            AGE 56 UNLOCKED
+        </h3>
+
+
+        <div class="slideshow">
+
+            <img id="memoryPhoto" src="images/memory.jpg">
+
+        </div>
+
+
+        <div id="finalMessage">
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+
+
+<script src="script.js"></script>
+
+
+
+</body>
+
+</html>

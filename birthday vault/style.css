@@ -1,0 +1,851 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Arial", sans-serif;
+}
+
+
+html{
+    scroll-behavior:smooth;
+}
+
+
+body{
+
+    background:#050505;
+
+    color:white;
+
+    overflow-x:hidden;
+
+}
+
+
+
+
+
+/* =========================
+   OPENING VAULT SCREEN
+========================= */
+
+
+.intro{
+
+    height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+
+
+.vault-container{
+
+    text-align:center;
+
+    z-index:2;
+
+}
+
+
+
+.classified{
+
+    color:#d4af37;
+
+    letter-spacing:8px;
+
+    margin-bottom:25px;
+
+    font-size:18px;
+
+}
+
+
+
+h1{
+
+    font-size:50px;
+
+    margin-bottom:20px;
+
+}
+
+
+
+h2{
+
+    color:#d4af37;
+
+    letter-spacing:4px;
+
+    margin-bottom:25px;
+
+}
+
+
+
+.subtitle{
+
+    color:#aaa;
+
+    font-size:20px;
+
+}
+
+
+
+
+.vault-card{
+
+    background:#111;
+
+    border:2px solid #d4af37;
+
+    padding:30px;
+
+    width:350px;
+
+    margin:35px auto;
+
+    border-radius:15px;
+
+
+    box-shadow:
+
+    0 0 20px rgba(212,175,55,.3);
+
+}
+
+
+
+.vault-card p{
+
+    margin:15px;
+
+    letter-spacing:3px;
+
+}
+
+
+
+
+button{
+
+    background:#d4af37;
+
+    color:black;
+
+    border:none;
+
+    padding:18px 45px;
+
+    font-size:18px;
+
+    border-radius:50px;
+
+    cursor:pointer;
+
+    font-weight:bold;
+
+    transition:.3s;
+
+}
+
+
+
+button:hover{
+
+    transform:scale(1.08);
+
+    box-shadow:0 0 20px #d4af37;
+
+}
+
+
+
+
+
+/* SCANNING LINE */
+
+
+.scan-line{
+
+    position:absolute;
+
+    width:100%;
+
+    height:5px;
+
+    background:#00ff88;
+
+    box-shadow:0 0 20px #00ff88;
+
+    animation:scan 4s infinite linear;
+
+}
+
+
+
+@keyframes scan{
+
+
+from{
+
+    top:-10%;
+
+}
+
+
+to{
+
+    top:110%;
+
+}
+
+
+}
+
+
+
+
+
+/* =========================
+   ROOMS
+========================= */
+
+
+
+.room{
+
+    min-height:100vh;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    padding:50px 20px;
+
+    background:#080808;
+
+    border-top:1px solid #222;
+
+}
+
+
+
+.room h1{
+
+    color:#d4af37;
+
+    font-size:42px;
+
+}
+
+
+
+.room p{
+
+    font-size:22px;
+
+    margin:20px;
+
+    max-width:700px;
+
+}
+
+
+
+
+.hint{
+
+    color:#aaa;
+
+    font-style:italic;
+
+}
+
+
+
+
+
+/* INPUT */
+
+
+input{
+
+    background:#111;
+
+    border:2px solid #d4af37;
+
+    color:white;
+
+    padding:15px;
+
+    width:220px;
+
+    font-size:25px;
+
+    text-align:center;
+
+    border-radius:10px;
+
+    margin:20px;
+
+}
+
+
+
+input:focus{
+
+    outline:none;
+
+    box-shadow:0 0 15px #d4af37;
+
+}
+
+
+
+
+
+/* LOCKED ROOMS */
+
+
+.locked{
+
+    opacity:.6;
+
+}
+
+
+
+#identityMessage{
+
+    color:#00ff88;
+
+    font-size:28px;
+
+}
+
+/* =========================
+   ROOM 2 - CAKE GAME
+========================= */
+
+
+.desk{
+
+margin-top:40px;
+
+background:#2b1a0e;
+
+border:3px solid #d4af37;
+
+width:500px;
+
+height:250px;
+
+border-radius:20px;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+gap:30px;
+
+flex-wrap:wrap;
+
+padding:30px;
+
+box-shadow:
+0 0 30px rgba(212,175,55,.3);
+
+}
+
+
+
+.object{
+
+font-size:55px;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+
+
+.object:hover{
+
+transform:scale(1.2);
+
+}
+
+
+
+.cake:hover{
+
+filter:drop-shadow(0 0 15px gold);
+
+}
+
+/* =========================
+   ROOM 3 MEMORY REVEAL
+========================= */
+
+/* =========================
+   ROOM 3 - FAMILY MEMORY
+========================= */
+
+#familyPhoto{
+
+    width:450px;
+
+    height:600px;
+
+    object-fit:cover;
+
+    display:none;
+
+    margin:40px auto;
+
+    border:4px solid #d4af37;
+
+    border-radius:20px;
+
+    box-shadow:0 0 35px rgba(212,175,55,.5);
+
+    transition:1s;
+
+}
+
+#puzzleMessage{
+
+    margin-top:25px;
+
+    font-size:28px;
+
+    color:#00ff88;
+
+}
+
+/* =========================
+   ROOM 4 - BALLOON POP
+========================= */
+
+#balloons{
+
+display:flex;
+
+gap:35px;
+
+margin:40px;
+
+flex-wrap:wrap;
+
+justify-content:center;
+
+}
+
+.balloon{
+
+font-size:80px;
+
+cursor:pointer;
+
+transition:.3s;
+
+user-select:none;
+
+}
+
+.balloon:hover{
+
+transform:scale(1.15);
+
+}
+
+.popped{
+
+opacity:.2;
+
+transform:scale(.7);
+
+}
+
+/* =========================
+   ROOM 5 - HIDDEN KEYS
+========================= */
+
+.key-board{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    gap:50px;
+
+    margin-top:40px;
+
+}
+
+.photo-box{
+
+    position:relative;
+
+}
+
+.photo-box img{
+
+    width:450px;
+
+    height:600px;
+
+    object-fit:cover;
+
+    border:4px solid #d4af37;
+
+    border-radius:20px;
+
+    box-shadow:0 0 30px rgba(212,175,55,.35);
+
+}
+
+.hidden-key{
+
+    position:absolute;
+
+    font-size:32px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    user-select:none;
+
+}
+
+.hidden-key:hover{
+
+    transform:scale(1.3);
+
+}
+
+/* Hide the key after it is found */
+
+.found{
+
+    opacity:0;
+
+    pointer-events:none;
+
+}
+
+/* Key locations */
+
+.key1{
+
+    top:35px;
+
+    right:30px;
+
+}
+
+.key2{
+
+    bottom:40px;
+
+    left:40px;
+
+}
+
+.key3{
+
+    top:250px;
+
+    right:45px;
+
+}
+
+.key4{
+
+    top:120px;
+
+    left:50px;
+
+}
+
+.key5{
+
+    bottom:60px;
+
+    right:60px;
+
+}
+
+
+/* =========================
+   ROOM 6 - LUCKY WHEEL
+========================= */
+
+.wheel-box{
+
+    margin-top:40px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    gap:30px;
+
+}
+
+#wheelResult{
+
+    width:450px;
+
+    min-height:120px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    background:#111;
+
+    border:3px solid #d4af37;
+
+    border-radius:20px;
+
+    font-size:34px;
+
+    padding:20px;
+
+    box-shadow:0 0 25px rgba(212,175,55,.35);
+
+}
+
+/* =========================
+   FINAL VAULT
+========================= */
+
+
+#finalVault{
+
+    text-align:center;
+
+}
+
+
+#celebration{
+
+    display:none;
+
+    margin-top:40px;
+
+}
+
+
+#celebration h2{
+
+    color:#d4af37;
+
+    font-size:45px;
+
+}
+
+
+#celebration h3{
+
+    color:#00ff88;
+
+    font-size:35px;
+
+}
+
+
+.slideshow img{
+
+    width:450px;
+
+    height:600px;
+
+    object-fit:cover;
+
+    border:5px solid #d4af37;
+
+    border-radius:20px;
+
+    margin-top:40px;
+
+    box-shadow:
+    0 0 40px rgba(212,175,55,.6);
+
+}
+
+
+
+#finalMessage{
+
+    max-width:700px;
+
+    margin:40px auto;
+
+    font-size:22px;
+
+    line-height:1.8;
+
+    color:#ddd;
+
+}
+
+/* =========================
+   CONFETTI EFFECT
+========================= */
+
+#confetti-container{
+
+    position:absolute;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:100%;
+
+    pointer-events:none;
+
+    overflow:hidden;
+
+}
+
+
+.confetti{
+
+    position:absolute;
+
+    width:10px;
+
+    height:20px;
+
+    background:#d4af37;
+
+    animation:fall 4s linear infinite;
+
+}
+
+
+@keyframes fall{
+
+    0%{
+
+        transform:translateY(-100px) rotate(0deg);
+
+    }
+
+
+    100%{
+
+        transform:translateY(100vh) rotate(720deg);
+
+    }
+
+}
+
+/* =========================
+   VAULT OPENING GLOW
+========================= */
+
+#vaultGlow{
+
+    position:absolute;
+
+    top:50%;
+
+    left:50%;
+
+    width:0;
+
+    height:0;
+
+    background:radial-gradient(circle, #d4af37, transparent 70%);
+
+    transform:translate(-50%,-50%);
+
+    opacity:0;
+
+    pointer-events:none;
+
+}
+
+
+.vault-open-animation{
+
+    animation:vaultOpen 3s ease forwards;
+
+}
+
+
+@keyframes vaultOpen{
+
+
+0%{
+
+    width:0;
+
+    height:0;
+
+    opacity:0;
+
+}
+
+
+40%{
+
+    width:500px;
+
+    height:500px;
+
+    opacity:.8;
+
+}
+
+
+100%{
+
+    width:1200px;
+
+    height:1200px;
+
+    opacity:0;
+
+}
+
+
+}
